@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "At each step, remove two occurrences with values $a$ and $b$ from the current multiset and insert one occurrence of $\\lvert a^2-b^2\\rvert$. The pair can be chosen anew at each step for each starting integer.",
+      "id": "square_difference_move",
+      "lean_fragment": "  let step : Multiset ℤ → Multiset ℤ → Prop :=\n    fun S T =>\n      ∃ (a b : ℤ) (rest : Multiset ℤ),\n        S = (a ::ₘ b ::ₘ rest) ∧ T = (|a ^ 2 - b ^ 2| ::ₘ rest)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n$, can the multiset $\\{n,n+1,\\ldots,n+35\\}$",
+      "id": "all_integer_intervals_of_length_thirty_six",
+      "lean_fragment": "  ∀ n : ℤ,\n    let interval : Multiset ℤ := ↑((List.range 36).map (fun i => n + (i : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n$, can the multiset $\\{n,n+1,\\ldots,n+35\\}$ be reduced to the singleton $\\{0\\}$?",
+      "id": "finite_reduction_to_singleton_zero",
+      "lean_fragment": "    Relation.ReflTransGen step interval ({0} : Multiset ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c18edb81879b408ea4d0ace42b3e8d9a282dba5b",
+  "reading": {
+    "en": {
+      "contribution": "This target asks whether every interval of thirty-six consecutive integers can reach a single zero by repeatedly replacing two occurrences with the absolute difference of their squares.",
+      "credit": "Dean Hickerson and Michael Kleber posed Open Problem One in their 1999 article and proved the universal reductions for intervals of lengths twenty-four and sixty.",
+      "motivation": "The authors determine which interval lengths permit reduction to zero at every integer start, leaving length thirty-six as their sole undecided length.",
+      "statement": "For every integer $n$, can the multiset $\\{n,n+1,\\ldots,n+35\\}$ be reduced to the singleton $\\{0\\}$?",
+      "title": "Can Every Interval of Thirty-Six Integers Be Reduced to Zero?"
+    },
+    "zh": {
+      "contribution": "此命题询问由三十六个连续整数组成的任意区间，能否反复取走两个出现项并插入其平方差的绝对值，最终仅留下一个零。",
+      "credit": "迪恩·希克森和迈克尔·克莱伯在一九九九年的论文中提出开放问题一，并证明任意整数起点的长度二十四和六十的区间均能归约为零。",
+      "motivation": "原作者研究哪些长度的区间在任意整数起点都能归约为零，并把尚待判定的唯一长度确定为三十六。",
+      "statement": "对于每个整数 $n$，多重集 $\\{n,n+1,\\ldots,n+35\\}$ 都能归约为单元素多重集 $\\{0\\}$ 吗？",
+      "title": "长度为三十六的整数区间都能归约为零吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042209-4DF4-ReduceEveryIntervalOfThirtySixIntegersToZero",
+  "review_scope": {
+    "boundary_cases": "Negative starts and the start zero are included. Equal values may be selected if two occurrences are present. Each successful chain has thirty-five moves.",
+    "correspondence": {
+      "conclusion": "The affirmative answer requires a finite chain from the specified initial multiset to the singleton zero for every integer start.",
+      "correspondence": "The integer binder, mapped range, multiset step, and reflexive transitive closure implement the full question in the quantifier order given by the source.",
+      "definitions": "Section Zero defines the square difference move on multisets and reduction to an integer as reduction to a singleton. Lemma Four gives the closed integer interval convention.",
+      "hypotheses": "The initial multiset consists of thirty-six consecutive integers with each occurring once. Its start may be any integer, and the current multiset supplies the two occurrences chosen for each move.",
+      "reviewer": "site-review-ty7MYcQTfuQjyA771BY6dQKnj9fbj0rjFM0JJFbQzOs",
+      "scope": "The target formalizes Hickerson and Kleber’s independently numbered length-thirty-six question. Open Problem Zero concerns a necessary and sufficient condition for arbitrary shifted multisets.",
+      "source_statement": "Open Problem One at the end of Section Four asks whether every interval of length thirty-six can be reduced to zero."
+    },
+    "dependencies": "The correspondence uses the source’s introductory reduction definition, its interval convention in Lemma Four, and Open Problem One in Section Four. The Lean target uses Mathlib.",
+    "domains": "Starting points and values range over the signed integers. Each state is a finite multiset of integers and indices enumerate the thirty-six initial offsets.",
+    "nonvacuity": "Every integer start defines thirty-six initial occurrences and the endpoint has one. Reachability therefore requires actual choices of legal moves.",
+    "preparer": "site-publication-c18edb81879b408ea4d0ace42b3e8d9a282dba5b",
+    "reviewer": "site-review-ty7MYcQTfuQjyA771BY6dQKnj9fbj0rjFM0JJFbQzOs",
+    "source_sha256": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89",
+    "target_digest": "2d94e5883ea0ee7c76695c727743380d5d9328362e3b1a520996aaecbcc18574"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dean Hickerson",
+      "Michael Kleber"
+    ],
+    "locator": "Open Problem 1 at the end of Section 4, Translation invariant reductions. The reduction rule is defined in Section 0 and the integer interval notation in Lemma 4.",
+    "path": "README.md",
+    "prior_credit": "Hickerson and Kleber posed this question and proved the reductions for all integer intervals of lengths twenty-four and sixty.",
+    "revision": "c18edb81879b408ea4d0ace42b3e8d9a282dba5b",
+    "sha256": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89"
+  },
+  "source_digest": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89",
+  "sources": {
+    "README.md": {
+      "sha256": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let step : Multiset ℤ → Multiset ℤ → Prop :=\n    fun S T =>\n      ∃ (a b : ℤ) (rest : Multiset ℤ),\n        S = (a ::ₘ b ::ₘ rest) ∧ T = (|a ^ 2 - b ^ 2| ::ₘ rest)\n  ∀ n : ℤ,\n    let interval : Multiset ℤ := ↑((List.range 36).map (fun i => n + (i : ℤ)))\n    Relation.ReflTransGen step interval ({0} : Multiset ℤ)\n",
+    "state": "preparing",
+    "target_digest": "2d94e5883ea0ee7c76695c727743380d5d9328362e3b1a520996aaecbcc18574"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two distinct occurrences can have equal values. Their squared difference is zero, as in the authors’ reduction of two zero occurrences in Lemma Four.",
+      "clause": "square_difference_move",
+      "conclusion": "The output multiset removes exactly the two selected occurrences and inserts one occurrence of the prescribed value. Its cardinality decreases by one.",
+      "definitions": "The source defines the inserted integer as the absolute difference of the squares of the two selected values. The Lean output is that single value consed onto the same remainder.",
+      "dependencies": "Section Zero of the article defines the move and the underlying multiset. Lean uses Mathlib’s integer arithmetic and multiset constructor for the move.",
+      "hypotheses": "The input equality certifies the availability of two occurrences. The values have integer type, and every occurrence outside the chosen pair is preserved.",
+      "nonvacuity": "The initial interval has thirty-six occurrences, so a first pair is available for each start. Intermediate states use the same rule whenever two occurrences are available.",
+      "quantifiers": "For each current step, the witnesses are two selected integer occurrences and the multiset of remaining occurrences. The witnesses may depend on the current state and starting integer.",
+      "scope_and_credit": "Hickerson and Kleber specify this move in their article’s introductory definitions and use it for the length-thirty-six question in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same construction applies at zero and at negative starts, including intervals crossing zero and intervals entirely below zero.",
+      "clause": "all_integer_intervals_of_length_thirty_six",
+      "conclusion": "The start and the integer thirty-five places later both occur, with every intervening integer occurring once. This is the required initial state for the reduction.",
+      "definitions": "The range contains the natural offsets from zero through thirty-five. Each offset is cast to an integer and added to the start. The mapped list is interpreted as a multiset.",
+      "dependencies": "Lemma Four specifies closed integer intervals in the source. Lean uses List.range, addition of integers, and the coercion of a list to a multiset.",
+      "hypotheses": "The original question fixes length thirty-six and has every integer as a start. The Lean binder imposes no sign, parity, or congruence restrictions.",
+      "nonvacuity": "Every start gives thirty-six distinct consecutive integers and a multiset of cardinality thirty-six. The integer domain includes zero.",
+      "quantifiers": "The leading universal binder ranges over all signed integers. At each value the proposition specifies the single interval starting at that integer.",
+      "scope_and_credit": "Hickerson and Kleber separately ask this fixed-length question in Open Problem One. Open Problem Zero asks for general criteria on translated multisets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Although the closure admits a chain of length zero, that chain cannot connect states of cardinalities thirty-six and one. A successful chain has exactly thirty-five steps.",
+      "clause": "finite_reduction_to_singleton_zero",
+      "conclusion": "The last state must be the singleton containing zero, with no other occurrences. This is the affirmative proposition whose truth the source asks to decide.",
+      "definitions": "The paper defines reduction to an integer as reduction to its singleton multiset. Lean uses the reflexive transitive closure of the defined step with the singleton zero multiset as its endpoint.",
+      "dependencies": "Section Zero defines repeated reductions and their singleton endpoint. Lean uses Mathlib’s multiset singleton notation and Relation.ReflTransGen.",
+      "hypotheses": "The input is the length-thirty-six multiset at the quantified integer start, and each transition in a witnessing chain must satisfy the square difference rule.",
+      "nonvacuity": "The endpoint is a specified singleton and the input has thirty-six occurrences for every start. Success requires genuine transitions that reduce cardinality to one.",
+      "quantifiers": "After the choice of an arbitrary integer start, the reflexive transitive closure asks for the existence of a finite chain whose choices may depend on the start.",
+      "scope_and_credit": "This direction expresses the full affirmative answer to Hickerson and Kleber’s Open Problem One, posed at the end of their 1999 article’s Section Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f91b1b0a93646f9ef5e0eeea7892a4b51b0e4928459ef6ccc691e7d49b31c254",
+  "repository": "lean4human/L4H-20261211-042209-4DF4-ReduceEveryIntervalOfThirtySixIntegersToZero",
+  "reviewer_operation": "site-review-ty7MYcQTfuQjyA771BY6dQKnj9fbj0rjFM0JJFbQzOs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The article’s separately posed Open Problem One calls for a decision at length thirty-six over all integer starts. Section Zero supplies the complete move and singleton conventions, and Lemma Four supplies inclusive endpoints. The three anchored clauses cover the move, the interval and its domain, and finite reachability of the singleton zero. The target records the positive proposition with the original quantifier order.",
+  "source_digest": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89",
+  "target_id": "proposition"
+}

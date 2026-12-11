@@ -24,6 +24,30 @@
           "value": "这个问题的答案将确定原文结论中唯一尚待判定的区间长度，即该长度的区间能否在任意整数平移下归约为零。"
         }
       },
+      "review": {
+        "boundary_cases": "Negative starts and the start zero are included. Equal values may be selected if two occurrences are present. Each successful chain has thirty-five moves.",
+        "correspondence": {
+          "conclusion": "The affirmative answer requires a finite chain from the specified initial multiset to the singleton zero for every integer start.",
+          "correspondence": "The integer binder, mapped range, multiset step, and reflexive transitive closure implement the full question in the quantifier order given by the source.",
+          "definitions": "Section Zero defines the square difference move on multisets and reduction to an integer as reduction to a singleton. Lemma Four gives the closed integer interval convention.",
+          "hypotheses": "The initial multiset consists of thirty-six consecutive integers with each occurring once. Its start may be any integer, and the current multiset supplies the two occurrences chosen for each move.",
+          "reviewer": "site-review-ty7MYcQTfuQjyA771BY6dQKnj9fbj0rjFM0JJFbQzOs",
+          "scope": "The target formalizes Hickerson and Kleber’s independently numbered length-thirty-six question. Open Problem Zero concerns a necessary and sufficient condition for arbitrary shifted multisets.",
+          "source_statement": "Open Problem One at the end of Section Four asks whether every interval of length thirty-six can be reduced to zero."
+        },
+        "dependencies": "The correspondence uses the source’s introductory reduction definition, its interval convention in Lemma Four, and Open Problem One in Section Four. The Lean target uses Mathlib.",
+        "domains": "Starting points and values range over the signed integers. Each state is a finite multiset of integers and indices enumerate the thirty-six initial offsets.",
+        "evidence": {
+          "audit_sha256": "9bf46c91248449ae20b2289618ca1ad2f2413e704e83f12a2bd421905c51e5ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f91b1b0a93646f9ef5e0eeea7892a4b51b0e4928459ef6ccc691e7d49b31c254"
+        },
+        "nonvacuity": "Every integer start defines thirty-six initial occurrences and the endpoint has one. Reachability therefore requires actual choices of legal moves.",
+        "preparer": "site-publication-c18edb81879b408ea4d0ace42b3e8d9a282dba5b",
+        "reviewer": "site-review-ty7MYcQTfuQjyA771BY6dQKnj9fbj0rjFM0JJFbQzOs",
+        "source_sha256": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89",
+        "target_digest": "2d94e5883ea0ee7c76695c727743380d5d9328362e3b1a520996aaecbcc18574"
+      },
       "source": {
         "authors": [
           "Dean Hickerson",
@@ -35,7 +59,7 @@
         "revision": "c18edb81879b408ea4d0ace42b3e8d9a282dba5b",
         "sha256": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2d94e5883ea0ee7c76695c727743380d5d9328362e3b1a520996aaecbcc18574"
     }
   }
