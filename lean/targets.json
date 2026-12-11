@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-042209-4DF4-ReduceEveryIntervalOfThirtySixIntegersToZero",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n$, can the multiset $\\{n,n+1,\\ldots,n+35\\}$ be reduced to the singleton $\\{0\\}$?",
+          "title": "Can Every Interval of Thirty-Six Integers Be Reduced to Zero?",
+          "value": "The answer resolves the only interval length left undecided by the authors’ results on reduction to zero for every integer translate."
+        },
+        "zh": {
+          "statement": "对于每个整数 $n$，多重集 $\\{n,n+1,\\ldots,n+35\\}$ 都能归约为单元素多重集 $\\{0\\}$ 吗？",
+          "title": "长度为三十六的整数区间都能归约为零吗？",
+          "value": "这个问题的答案将确定原文结论中唯一尚待判定的区间长度，即该长度的区间能否在任意整数平移下归约为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dean Hickerson",
+          "Michael Kleber"
+        ],
+        "locator": "Open Problem 1 at the end of Section 4, Translation invariant reductions. The reduction rule is defined in Section 0 and the integer interval notation in Lemma 4.",
+        "path": "README.md",
+        "prior_credit": "Hickerson and Kleber posed this question and proved the reductions for all integer intervals of lengths twenty-four and sixty.",
+        "revision": "c18edb81879b408ea4d0ace42b3e8d9a282dba5b",
+        "sha256": "4217c4e5411915587a5e33f1613995ec8bec53a4ce919b1ea08f0f309e45dc89"
+      },
+      "state": "preparing",
+      "target_digest": "2d94e5883ea0ee7c76695c727743380d5d9328362e3b1a520996aaecbcc18574"
+    }
+  }
 }
